@@ -1,0 +1,13 @@
+<form method="post">
+  {% csrf_token %}
+  {% for q in questions %}
+  <div>
+    <p>{{ q.text }}</p>
+    {% for c in q.choice_set.all %}
+      <input type="radio" name="{{ q.id }}" value="{{ c.id }}"> {{ c.text }}<br>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  <button type="submit">Submit Exam</button>
+</form>
+
